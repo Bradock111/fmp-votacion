@@ -15,9 +15,9 @@
 :root{--negro:#120a17;--panel:#1f1427;--linea:#4a3359;--violeta:#8c30b0;--naranja:#ffa405;--gris:#b9a9c4;--u:min(1vw,1.78vh)}
 *{box-sizing:border-box;margin:0}
 body{font-family:Archivo,"Arial Black",Arial,sans-serif;font-weight:900;font-stretch:125%;text-transform:uppercase;color:#fff;background:var(--negro);height:100vh;overflow:hidden;display:flex;justify-content:center}
-.fondo{position:fixed;inset:0;z-index:-1;background:radial-gradient(70% 70% at 50% 50%,#2a1936 0,var(--negro) 75%)}
+.fondo{position:fixed;inset:0;overflow:hidden;z-index:-1;background:radial-gradient(70% 70% at 50% 50%,#2a1936 0,var(--negro) 75%)}
 .fondo svg{position:absolute;top:0;height:100%;width:26vw}
-.fondo svg:first-child{left:-13vw}.fondo svg:last-child{right:-13vw;transform:scaleX(-1)}
+.fondo .izq svg{left:-13vw}.fondo .der svg{right:-13vw;transform:scaleX(-1)}
 main{width:calc(var(--u)*84);height:100vh;display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*1.6)}
 header{display:flex;align-items:center;gap:calc(var(--u)*2.4)}
 header img{height:calc(var(--u)*11.5)}
@@ -35,8 +35,25 @@ h1{font-size:calc(var(--u)*4.5);line-height:1;white-space:nowrap}
 .mc.uno{background:var(--naranja)}
 .mc.uno::before{background:var(--violeta)}
 .mc.uno .pos,.mc.uno .pts{color:#fff}
-.mc.cambio{animation:brillo 1.6s ease-out}
-@keyframes brillo{0%,30%{background:#fff;filter:brightness(1.5)}100%{filter:none}}
+.mc.cambio{background:var(--naranja)}
+.mc.cambio::before{animation:late .95s ease-in-out 2}
+@keyframes late{50%{background:#5b2a78}}
+.mc.sube{z-index:3;background:var(--naranja)}
+.mc.sube::before{background:#5b2a78}
+.mc .n::after{content:"";display:inline-block;width:0;height:0;margin-left:calc(var(--u)*1);border:calc(var(--u)*.75) solid transparent;border-top:0;border-bottom:calc(var(--u)*1.2) solid var(--naranja);opacity:0}
+.mc.sube .n::after{opacity:1;animation:flecha .8s ease-in-out infinite}
+@keyframes flecha{50%{transform:translateY(calc(var(--u)*-.5))}}
+/* Fondo en movimiento, como el de los videos */
+.letras{position:absolute;left:0;white-space:nowrap;font-size:calc(var(--u)*13);line-height:1;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.09);animation:pasa 70s linear infinite}
+.letras.arriba{top:calc(var(--u)*-2)}
+.letras.abajo{bottom:calc(var(--u)*-3);animation-direction:reverse}
+@keyframes pasa{to{transform:translateX(-50%)}}
+.fondo .izq,.fondo .der{position:absolute;inset:0;animation:vaiven 9s ease-in-out infinite}
+.fondo .der{animation-name:vaiven2}
+@keyframes vaiven{50%{transform:translateX(-1.6vw)}}
+@keyframes vaiven2{50%{transform:translateX(1.6vw)}}
+header img{animation:flota 5s ease-in-out infinite}
+@keyframes flota{50%{transform:translateY(calc(var(--u)*-.5)) rotate(-1deg)}}
 #est{position:fixed;left:18px;bottom:14px;font-size:14px;font-weight:600;font-stretch:100%;text-transform:none;background:var(--naranja);color:var(--negro);padding:6px 12px}
 #pc{position:fixed;right:18px;bottom:14px;font:inherit;font-size:13px;color:#fff;background:var(--panel);border:2px solid var(--linea);padding:10px 16px;cursor:pointer;opacity:0;transition:opacity .3s}
 #pc.ver,#pc:focus-visible{opacity:1}
@@ -44,11 +61,11 @@ h1{font-size:calc(var(--u)*4.5);line-height:1;white-space:nowrap}
 :fullscreen #pc{display:none}
 [hidden]{display:none!important}
 @media (max-aspect-ratio:1/1){:root{--u:1.12vw}header img{height:calc(var(--u)*17)}.mc{height:calc(var(--u)*9)}}
-@media (prefers-reduced-motion:reduce){.mc{animation:none!important;transition:none!important}}
+.quieto *,.quieto *::before,.quieto *::after{animation:none!important;transition:none!important}
 </style>
 </head>
 <body>
-<div class="fondo" aria-hidden="true"><svg viewBox="0 0 150 800" preserveAspectRatio="none"><path fill="#ffa405" d="M150 0 96 210H124L48 470H82L0 800V0Z"/><path fill="#8c30b0" d="M138 0 84 218H112L36 478H70L-10 800V0Z"/></svg><svg viewBox="0 0 150 800" preserveAspectRatio="none"><path fill="#ffa405" d="M150 0 96 210H124L48 470H82L0 800V0Z"/><path fill="#8c30b0" d="M138 0 84 218H112L36 478H70L-10 800V0Z"/></svg></div>
+<div class="fondo" aria-hidden="true"><div class="letras arriba">PEL&Iacute;CULAS FREESTYLE MASTER PEL&Iacute;CULAS FREESTYLE MASTER PEL&Iacute;CULAS FREESTYLE MASTER PEL&Iacute;CULAS FREESTYLE MASTER </div><div class="letras abajo">PEL&Iacute;CULAS FREESTYLE MASTER PEL&Iacute;CULAS FREESTYLE MASTER PEL&Iacute;CULAS FREESTYLE MASTER PEL&Iacute;CULAS FREESTYLE MASTER </div><div class="izq"><svg viewBox="0 0 150 800" preserveAspectRatio="none"><path fill="#ffa405" d="M150 0 96 210H124L48 470H82L0 800V0Z"/><path fill="#8c30b0" d="M138 0 84 218H112L36 478H70L-10 800V0Z"/></svg></div><div class="der"><svg viewBox="0 0 150 800" preserveAspectRatio="none"><path fill="#ffa405" d="M150 0 96 210H124L48 470H82L0 800V0Z"/><path fill="#8c30b0" d="M138 0 84 218H112L36 478H70L-10 800V0Z"/></svg></div></div>
 <main>
   <header><img src="logo.png" alt="Freestyle Master Películas"><div><h1>Tabla de posiciones</h1><span class="cinta" id="cta">Cargando</span></div></header>
   <div role="table" aria-label="Tabla de posiciones">
@@ -65,37 +82,74 @@ const URL_DB = 'https://oxlyefygguqqvunvpeyh.supabase.co', CLAVE = 'sb_publishab
 const $ = s => document.querySelector(s), CAMPOS = ['pj', 'g', 'gr', 'pr', 'p', 'ptb', 'pts'];
 let previo = null, ultimo = 0, enVivo = false, ws, latido, espera = 1000;
 
-function pintar(d) {
-  $('#cta').textContent = `${d.jugadas} de ${d.total} batallas jugadas`;
-  const t = $('#t'), antes = {};
-  for (const f of t.children) antes[f.dataset.id] = f.getBoundingClientRect().top;
-  d.tabla.forEach((p, i) => {
-    let f = [...t.children].find(x => x.dataset.id === p.id);
-    if (!f) {
-      f = document.createElement('div'); f.dataset.id = p.id; f.setAttribute('role', 'row');
-      for (const c of ['pos', 'n', ...CAMPOS]) { const s = document.createElement('span'); s.className = c; s.setAttribute('role', 'cell'); f.append(s); }
-    }
-    f.className = 'fila mc' + (i === 0 && p.pj ? ' uno' : '');
-    f.children[0].textContent = i + 1; f.children[1].textContent = p.nombre;
-    CAMPOS.forEach((c, k) => { f.children[k + 2].textContent = p[c]; });
-    t.append(f);
-    const v = previo?.tabla.find(x => x.id === p.id);
-    if (v && (v.pts !== p.pts || v.pj !== p.pj)) { void f.offsetWidth; f.classList.add('cambio'); }
-  });
-  // Las filas se deslizan a su nuevo lugar.
-  if (!matchMedia('(prefers-reduced-motion:reduce)').matches) for (const f of t.children) {
-    const dy = antes[f.dataset.id] - f.getBoundingClientRect().top;
-    if (dy) f.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 900, easing: 'cubic-bezier(.3,0,.1,1)' });
-  }
-  previo = d;
+// Es un cartel para la tele y la animacion es el pedido: se muestra aunque Windows tenga los efectos apagados. Con ?quieto se apaga.
+const calma = /[?&]quieto\b/.test(location.search), dormir = ms => new Promise(r => setTimeout(r, calma ? 0 : ms));
+document.documentElement.classList.toggle('quieto', calma);
+const fila = id => [...$('#t').children].find(x => x.dataset.id === id);
+function crear(p) {
+  const f = document.createElement('div'); f.dataset.id = p.id; f.className = 'fila mc'; f.setAttribute('role', 'row');
+  for (const c of ['pos', 'n', ...CAMPOS]) { const s = document.createElement('span'); s.className = c; s.setAttribute('role', 'cell'); f.append(s); }
+  f.children[1].textContent = p.nombre; return f;
 }
-async function traer() {
+function contar(el, de, a, ms) {
+  if (de === a) return; const t0 = performance.now();
+  const paso = t => { const k = Math.min((t - t0) / ms, 1); if (k < 1) { el.textContent = Math.round(de + (a - de) * (1 - (1 - k) ** 3)); requestAnimationFrame(paso); } };
+  if (!calma) requestAnimationFrame(paso);
+  setTimeout(() => { el.textContent = a; }, calma ? 0 : ms + 60);
+}
+const puestos = d => d.tabla.forEach((p, i) => { const f = fila(p.id); f.children[0].textContent = i + 1; f.classList.toggle('uno', i === 0 && p.pj > 0); });
+
+async function mostrarTabla(d) {
+  const t = $('#t'), v = previo; previo = d;
+  const cta = $('#cta'); cta.textContent = d.demo || `${d.jugadas} de ${d.total} batallas jugadas`;
+  if (!v) { // Entrada: las filas llegan de a una desde el costado
+    d.tabla.forEach((p, i) => {
+      const f = crear(p); t.append(f); CAMPOS.forEach((c, k) => { f.children[k + 2].textContent = p[c]; });
+      if (!calma) f.animate([{ transform: 'translateX(-115%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 800, delay: 250 + i * 160, fill: 'backwards', easing: 'cubic-bezier(.16,.9,.25,1)' });
+    });
+    puestos(d); return dormir(1800);
+  }
+  // 1) Suben los numeros de los que jugaron
+  const cambian = d.tabla.filter(p => { const a = v.tabla.find(x => x.id === p.id); return CAMPOS.some(c => a[c] !== p[c]); });
+  for (const p of cambian) {
+    const f = fila(p.id), a = v.tabla.find(x => x.id === p.id); f.classList.add('cambio');
+    CAMPOS.forEach((c, k) => contar(f.children[k + 2], a[c], p[c], 1500));
+    if (p.pts !== a.pts && !calma) f.querySelector('.pts').animate([{ transform: 'none' }, { transform: 'scale(1.45)', offset: .3 }, { transform: 'none' }], { duration: 1600, easing: 'ease-out' });
+  }
+  await dormir(1900);
+  cambian.forEach(p => fila(p.id).classList.remove('cambio'));
+  // 2) El que sube trepa despacio, por delante de los que bajan
+  const ids = [...t.children].map(x => x.dataset.id), nuevo = d.tabla.map(p => p.id);
+  if (ids.join() !== nuevo.join()) {
+    const antes = Object.fromEntries(ids.map(id => [id, fila(id).offsetTop]));
+    nuevo.forEach(id => t.append(fila(id)));
+    const suben = nuevo.filter(id => nuevo.indexOf(id) < ids.indexOf(id)), DUR = 2600 + 550 * Math.max(...suben.map(id => ids.indexOf(id) - nuevo.indexOf(id)));
+    if (!calma) for (const id of nuevo) {
+      const f = fila(id), dy = antes[id] - f.offsetTop, sube = suben.includes(id); if (!dy) continue;
+      if (sube) f.classList.add('sube');
+      f.animate(sube
+        ? [{ transform: `translateY(${dy}px)`, easing: 'ease-out' }, { transform: `translateY(${dy}px) scale(1.04)`, offset: .16, easing: 'cubic-bezier(.45,0,.3,1)' }, { transform: 'translateY(0) scale(1.04)', offset: .86, easing: 'ease-in' }, { transform: 'none' }]
+        : [{ transform: `translateY(${dy}px)` }, { transform: `translateY(${dy}px)`, offset: .16, easing: 'cubic-bezier(.45,0,.3,1)' }, { transform: 'none', offset: .86 }, { transform: 'none' }], { duration: DUR });
+    }
+    setTimeout(() => puestos(d), calma ? 0 : DUR * .52);
+    await dormir(DUR + 50);
+    t.querySelectorAll('.sube').forEach(f => f.classList.remove('sube'));
+  }
+  puestos(d);
+}
+// Si llegan varios cambios seguidos, se muestran en orden y sin pisarse.
+let andando = false, siguiente = null;
+async function pintar(d) {
+  siguiente = d; if (andando) return; andando = true;
+  while (siguiente) { const x = siguiente; siguiente = null; if (JSON.stringify(x) !== JSON.stringify(previo)) await mostrarTabla(x); }
+  andando = false;
+}async function traer() {
   ultimo = Date.now();
   try {
     const r = await fetch(`${URL_DB}/rest/v1/rpc/fmp_tabla`, { method: 'POST', headers: { apikey: CLAVE, 'Content-Type': 'application/json' }, body: '{}' });
     if (!r.ok) throw 0;
     const d = await r.json(); $('#est').hidden = true;
-    if (JSON.stringify(d) !== JSON.stringify(previo)) pintar(d);
+    pintar(d);
   } catch { $('#est').hidden = false; }
 }
 function vivo() {
@@ -118,7 +172,21 @@ document.addEventListener('visibilitychange', () => document.hidden || traer());
 if (document.documentElement.requestFullscreen) $('#pc').onclick = () => document.documentElement.requestFullscreen(); else $('#pc').hidden = true;
 let tPc; const mostrar = () => { $('#pc').classList.add('ver'); clearTimeout(tPc); tPc = setTimeout(() => $('#pc').classList.remove('ver'), 5000); };
 addEventListener('pointermove', mostrar); mostrar();
-traer(); vivo();
+// tabla.html?demo muestra la animacion con datos inventados, sin tocar ni leer los reales.
+async function demo() {
+  const n = ['CHARLY', 'ABCDARIO', 'SHOTER', 'EMC2', 'LEMON'], j = [[0, 1, 1], [3, 2, 0], [4, 0, 1], [2, 1, 0], [3, 4, 0], [2, 0, 0], [1, 4, 1], [3, 0, 0], [2, 4, 0], [3, 1, 0]];
+  for (;;) {
+    const t = n.map((x, i) => ({ id: x, nombre: x, pj: 0, g: 0, gr: 0, pr: 0, p: 0, ptb: 0, pts: 0, i }));
+    const ver = () => pintar({ demo: 'Demostración con datos inventados', tabla: t.map(x => ({ ...x })).sort((a, b) => b.pts - a.pts || b.ptb - a.ptb || a.i - b.i) });
+    ver(); await dormir(3000);
+    for (const [w, l, r] of j) {
+      const a = t[w], b = t[l]; a.pj++; b.pj++; a.ptb += 118; b.ptb += 104;
+      if (r) { a.gr++; a.pts += 2; b.pr++; b.pts++; } else { a.g++; a.pts += 3; b.p++; }
+      ver(); await new Promise(z => setTimeout(z, 7500));
+    }
+  }
+}
+if (/[?&]demo\b/.test(location.search)) { traer = async () => {}; demo(); } else { traer(); vivo(); }
 </script>
 </body>
 </html>
