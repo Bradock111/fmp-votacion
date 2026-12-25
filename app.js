@@ -158,6 +158,7 @@ function pintar() {
   $('#app').innerHTML = `<div class="fondo">${RAYO}${RAYO}</div><div class="marco">
     ${conectado ? '' : '<div class="sinred">Sin conexión. Lo que votes queda guardado en este celular.</div>'}
     <header><img src="logo.png" alt="Freestyle Master Películas"><button class="yo t" data-ac="cuenta"><i class="punto ${conectado ? 'ok' : ''}"></i>${esc(per(E.yo))}</button></header>
+    ${!instalada() && !leer('sininstalar') ? '<div class="banda"><button class="t" data-ac="comoinstalar">Instalar la app en el celular</button><button data-ac="sinbanda" aria-label="Ocultar">✕</button></div>' : ''}
     ${cuerpo}</div><nav><div>${ir('votar', 'Votar')}${ir('tabla', 'Tabla')}${ir('fixture', 'Fixture')}</div></nav>`;
 }
 
@@ -168,7 +169,7 @@ function entrada() {
     <label class="chico centro" for="cod">Tu código personal</label>
     <input id="cod" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="7 letras y números">
     <button class="placa boton t b">Entrar</button>
-    <p class="chico centro">Lo ponés una sola vez. Te lo pasa el organizador.</p></form>`;
+    <p class="chico centro">Lo ponés una sola vez. Te lo pasa el organizador.</p>${instalada() ? '' : '<button type="button" class="enlace" data-ac="comoinstalar">Instalar la app en el celular</button>'}</form>`;
   $('#fe').onsubmit = ev => { ev.preventDefault(); entrar($('#cod').value); };
 }
 async function entrar(c) {
@@ -318,10 +319,18 @@ function hojaDetalle(b) {
 }
 const instalada = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone;
 const esIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+function hojaInstalar() {
+  const pasos = esIOS
+    ? ['Abrí este link en Safari.', 'Tocá el botón Compartir (el cuadrado con la flecha para arriba).', 'Bajá y tocá "Agregar a inicio", y después "Agregar".', 'Abrila desde el ícono de FMP. Te pide el código una vez más.']
+    : ['Abrí este link en Chrome.', 'Tocá los tres puntitos de arriba a la derecha.', 'Tocá "Instalar app" o "Agregar a pantalla principal".', 'Abrila desde el ícono de FMP.'];
+  abrirHoja(`<h2 class="t">Instalar la app</h2>${instalador ? `<p>Te queda el ícono de FMP en el celular, como cualquier otra app.</p>${boton('Instalar ahora', 'instalar', 'b')}`
+    : `<ol class="pasosinst">${pasos.map(p => `<li>${p}</li>`).join('')}</ol>`}
+    <p class="chico">También podés usarla desde el navegador sin instalarla. Funciona igual.</p>`);
+}
 function hojaCuenta() {
   abrirHoja(`<h2 class="t">${esc(per(E.yo))}</h2>
-    ${instalada() ? '' : instalador ? boton('Instalar en el celular', 'instalar', 'b') : `<p class="chico">Para instalarla: ${esIOS ? 'en Safari tocá Compartir y después "Agregar a inicio". Al abrirla te pide el código una vez más.' : 'en Chrome abrí el menú de los tres puntos y tocá "Instalar app" o "Agregar a pantalla principal".'}</p>`}
-    ${E.org ? `<p class="t nar" style="font-size:15px">Códigos de cada uno</p><div class="caja">${E.personas.map(p => `<div class="jur"><span class="t">${esc(p.nombre)}</span><span class="codigo">${esc(p.codigo)}</span><button class="enlace" data-ac="pasar" data-id="${p.id}">Pasar</button></div>`).join('')}</div><p class="chico">Pasale a cada uno solo el suyo.</p><label class="chico" for="nomi">Nombre del jurado invitado</label><input id="nomi" maxlength="12" autocomplete="off" value="${esc(per('invitado'))}">${boton('Guardar nombre', 'nombre', 'sec')}`
+    ${instalada() ? '' : boton('Instalar en el celular', 'comoinstalar', 'sec')}
+    ${E.org ? `<p class="t nar" style="font-size:15px">Códigos de cada uno</p><div class="caja">${E.personas.map(p => `<div class="jur"><span class="t">${esc(p.nombre)}</span><span class="codigo">${esc(p.codigo)}</span><button class="enlace" data-ac="pasar" data-id="${p.id}">Pasar</button></div>`).join('')}</div><p class="chico">Pasale a cada uno solo el suyo.</p><label class="chico" for="nomi">Nombre del jurado invitado</label><input id="nomi" maxlength="12" autocomplete="off" value="${esc(per('invitado'))}">${boton('Guardar nombre', 'nombre', 'sec')}${boton('Reiniciar todas las batallas', 'seguro', 'sec', 'data-q="reiniciar"')}`
       : `<label class="chico" for="corg">¿Sos el organizador? Poné tu código para abrir batallas.</label><input id="corg" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12">${boton('Activar', 'org', 'sec')}`}
     <button class="enlace" data-ac="seguro" data-q="salir">Salir de esta cuenta</button>`);
 }
@@ -335,6 +344,7 @@ async function hacer(f, ok) {
 const PREG = {
   reabrir: ['¿Reabrir la votación?', 'Se guardan los puntajes, pero cada jurado tiene que revisar y enviar de nuevo. El resultado sale de la tabla hasta entonces.', 'Reabrir'],
   cancelar: ['¿Cancelar esta batalla?', 'Se borran todos sus votos y vuelve a quedar pendiente. No se puede deshacer.', 'Sí, borrar votos'],
+  reiniciar: ['¿Reiniciar todo de cero?', 'Se borran los votos y resultados de las 10 batallas, y la tabla vuelve a cero. Los códigos y los nombres quedan igual. No se puede deshacer.', 'Sí, borrar todo'],
   salir: ['¿Salir de la cuenta?', 'Para volver a entrar vas a necesitar tu código.', 'Salir'],
 };
 const AC = {
@@ -367,6 +377,9 @@ const AC = {
   seguro: t => { const [h, x, s] = PREG[t.dataset.q]; abrirHoja(`<h2 class="t">${h}</h2><p>${x}</p>${boton(s, t.dataset.q, 'b', `data-id="${t.dataset.id || ''}"`)}`); },
   reabrir: t => hacer(() => rpc('org_reabrir', { p_org: org, p_batalla: +t.dataset.id })),
   cancelar: t => hacer(() => rpc('org_cancelar', { p_org: org, p_batalla: +t.dataset.id })),
+  reiniciar: () => hacer(() => rpc('org_reiniciar', { p_org: org }), 'Todo quedó en cero'),
+  comoinstalar: hojaInstalar,
+  sinbanda: () => { poner('sininstalar', true); pintar(); },
   salir,
   org: async () => { const c = $('#corg').value.toUpperCase().replace(/[^A-Z0-9]/g, ''); try { const n = await rpc('estado', { p_codigo: codigo, p_org: c }); if (!n.org) throw new Error('SOLO_ORGANIZADOR'); org = c; poner('org', c); E = n; poner('estado', n); pintar(); hojaCuenta(); } catch (e) { avisar(texto(e)); } },
   pasar: async t => { const p = E.personas.find(x => x.id === t.dataset.id), m = `${p.nombre}, entrá a votar en FMP: ${location.origin}${location.pathname}#c=${p.codigo}\nTu código: ${p.codigo}`;
@@ -376,6 +389,7 @@ const AC = {
 document.addEventListener('click', ev => { if (ev.target.id === 'hoja') return cerrarHoja(); const t = ev.target.closest('[data-ac]'); if (t && !t.disabled) AC[t.dataset.ac]?.(t); });
 document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && !$('#hoja').hidden) cerrarHoja(); });
 addEventListener('beforeinstallprompt', ev => { ev.preventDefault(); instalador = ev; });
+addEventListener('appinstalled', () => { instalador = null; cerrarHoja(); avisar('Listo. Buscá el ícono de FMP en tu celular.'); if (E) pintar(); });
 
 /* ---------- Arranque ---------- */
 const link = location.hash.match(/^#c=([A-Za-z0-9]+)/)?.[1];

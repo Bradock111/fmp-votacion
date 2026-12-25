@@ -123,3 +123,9 @@ input::placeholder{color:var(--gris);letter-spacing:0;font-weight:600;font-size:
 @media (max-height:720px){.des button{min-height:38px}.des td{height:36px}.des .tot td{height:44px}main{padding-top:0}}
 @media (max-width:340px){.mc .placa{font-size:17px}.boton{font-size:15px;padding:14px 18px}.pos td{font-size:13px}.pos td:nth-child(2){font-size:12px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.banda{display:flex;background:var(--panel2);border-bottom:2px solid var(--naranja);margin-bottom:6px}
+.banda button{min-height:44px;padding:0 14px;color:var(--naranja);font-size:13px}
+.banda button:first-child{flex:1;text-align:left}
+.pasosinst{padding-left:24px;display:grid;gap:12px;line-height:1.4}
+.pasosinst li::marker{color:var(--naranja);font-weight:900}

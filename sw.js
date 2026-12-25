@@ -1,5 +1,5 @@
 // Guarda la app en el celular para que abra aunque no haya senal. Los votos nunca pasan por aca.
-const V = 'fmp-1';
+const V = 'fmp-2';
 const BASE = ['./', 'app.js', 'estilo.css', 'logo.png', 'extra.png', 'icono-192.png', 'manifest.webmanifest'];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(BASE)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== V).map(x => caches.delete(x)))).then(() => self.clients.claim())));
