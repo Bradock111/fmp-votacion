@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabla de posiciones FMP</title>
+<meta name="description" content="Tabla de posiciones en vivo de Freestyle Master Películas">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#120a17">
+<link rel="icon" href="icono-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&display=swap">
+<style>
+:root{--negro:#120a17;--panel:#1f1427;--linea:#4a3359;--violeta:#8c30b0;--naranja:#ffa405;--gris:#b9a9c4;--u:min(1vw,1.78vh)}
+*{box-sizing:border-box;margin:0}
+body{font-family:Archivo,"Arial Black",Arial,sans-serif;font-weight:900;font-stretch:125%;text-transform:uppercase;color:#fff;background:var(--negro);height:100vh;overflow:hidden;display:flex;justify-content:center}
+.fondo{position:fixed;inset:0;z-index:-1;background:radial-gradient(70% 70% at 50% 50%,#2a1936 0,var(--negro) 75%)}
+.fondo svg{position:absolute;top:0;height:100%;width:26vw}
+.fondo svg:first-child{left:-13vw}.fondo svg:last-child{right:-13vw;transform:scaleX(-1)}
+main{width:calc(var(--u)*84);height:100vh;display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*1.6)}
+header{display:flex;align-items:center;gap:calc(var(--u)*2.4)}
+header img{height:calc(var(--u)*11.5)}
+h1{font-size:calc(var(--u)*4.5);line-height:1;white-space:nowrap}
+.cinta{display:inline-block;margin-top:calc(var(--u)*1);background:var(--naranja);color:var(--negro);font-size:calc(var(--u)*1.35);padding:calc(var(--u)*.55) calc(var(--u)*2.4);clip-path:polygon(14px 0,100% 0,calc(100% - 7px) 50%,100% 50%,calc(100% - 14px) 100%,0 100%,15px 50%,7px 50%)}
+.fila{display:grid;grid-template-columns:7% 1fr repeat(5,8.2%) 9.5% 12%;align-items:center;text-align:center;font-variant-numeric:tabular-nums}
+.cab{color:var(--gris);font-size:calc(var(--u)*1.05);font-weight:700;font-stretch:110%;line-height:1.2;padding:0 calc(var(--u)*1.6)}
+.cab :nth-child(2),.mc .n{text-align:left}
+#t{position:relative;display:flex;flex-direction:column;gap:calc(var(--u)*.9)}
+.mc{position:relative;isolation:isolate;height:calc(var(--u)*6.6);padding:0 calc(var(--u)*1.6);font-size:calc(var(--u)*2);background:var(--linea);clip-path:polygon(calc(var(--u)*1.6) 0,100% 0,calc(100% - var(--u)*.8) 50%,100% 50%,calc(100% - var(--u)*1.6) 100%,0 100%,calc(var(--u)*1.7) 50%,calc(var(--u)*.8) 50%)}
+.mc::before{content:"";position:absolute;inset:3px 5px;background:var(--panel);clip-path:inherit;z-index:-1}
+.mc .n{font-size:calc(var(--u)*2.7)}
+.mc .pos{font-size:calc(var(--u)*2.7);color:var(--naranja)}
+.mc .pts{font-size:calc(var(--u)*3.8);color:var(--naranja)}
+.mc.uno{background:var(--naranja)}
+.mc.uno::before{background:var(--violeta)}
+.mc.uno .pos,.mc.uno .pts{color:#fff}
+.mc.cambio{animation:brillo 1.6s ease-out}
+@keyframes brillo{0%,30%{background:#fff;filter:brightness(1.5)}100%{filter:none}}
+#est{position:fixed;left:18px;bottom:14px;font-size:14px;font-weight:600;font-stretch:100%;text-transform:none;background:var(--naranja);color:var(--negro);padding:6px 12px}
+#pc{position:fixed;right:18px;bottom:14px;font:inherit;font-size:13px;color:#fff;background:var(--panel);border:2px solid var(--linea);padding:10px 16px;cursor:pointer;opacity:0;transition:opacity .3s}
+#pc.ver,#pc:focus-visible{opacity:1}
+#pc:focus-visible{outline:3px solid #fff}
+:fullscreen #pc{display:none}
+[hidden]{display:none!important}
+@media (max-aspect-ratio:1/1){:root{--u:1.12vw}header img{height:calc(var(--u)*17)}.mc{height:calc(var(--u)*9)}}
+@media (prefers-reduced-motion:reduce){.mc{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="fondo" aria-hidden="true"><svg viewBox="0 0 150 800" preserveAspectRatio="none"><path fill="#ffa405" d="M150 0 96 210H124L48 470H82L0 800V0Z"/><path fill="#8c30b0" d="M138 0 84 218H112L36 478H70L-10 800V0Z"/></svg><svg viewBox="0 0 150 800" preserveAspectRatio="none"><path fill="#ffa405" d="M150 0 96 210H124L48 470H82L0 800V0Z"/><path fill="#8c30b0" d="M138 0 84 218H112L36 478H70L-10 800V0Z"/></svg></div>
+<main>
+  <header><img src="logo.png" alt="Freestyle Master Películas"><div><h1>Tabla de posiciones</h1><span class="cinta" id="cta">Cargando</span></div></header>
+  <div role="table" aria-label="Tabla de posiciones">
+    <div class="fila cab" role="row" style="margin-bottom:calc(var(--u)*.7)"><span role="columnheader">Pos</span><span role="columnheader">Competidor</span><span role="columnheader">Batallas</span><span role="columnheader">Ganadas</span><span role="columnheader">Ganadas réplica</span><span role="columnheader">Perdidas réplica</span><span role="columnheader">Perdidas</span><span role="columnheader">Puntos batalla</span><span role="columnheader">Puntos</span></div>
+    <div id="t" role="rowgroup"></div>
+  </div>
+</main>
+<div id="est" role="status" hidden>Sin conexión. Se actualiza sola cuando vuelva.</div>
+<button id="pc">Pantalla completa</button>
+<script>
+'use strict';
+// Pagina de solo lectura: pide posiciones y nada mas. No hay forma de votar desde aca.
+const URL_DB = 'https://oxlyefygguqqvunvpeyh.supabase.co', CLAVE = 'sb_publishable_m5idEDY2IuwTf-PYXwVcaA_HUQOzvFj';
+const $ = s => document.querySelector(s), CAMPOS = ['pj', 'g', 'gr', 'pr', 'p', 'ptb', 'pts'];
+let previo = null, ultimo = 0, enVivo = false, ws, latido, espera = 1000;
+
+function pintar(d) {
+  $('#cta').textContent = `${d.jugadas} de ${d.total} batallas jugadas`;
+  const t = $('#t'), antes = {};
+  for (const f of t.children) antes[f.dataset.id] = f.getBoundingClientRect().top;
+  d.tabla.forEach((p, i) => {
+    let f = [...t.children].find(x => x.dataset.id === p.id);
+    if (!f) {
+      f = document.createElement('div'); f.dataset.id = p.id; f.setAttribute('role', 'row');
+      for (const c of ['pos', 'n', ...CAMPOS]) { const s = document.createElement('span'); s.className = c; s.setAttribute('role', 'cell'); f.append(s); }
+    }
+    f.className = 'fila mc' + (i === 0 && p.pj ? ' uno' : '');
+    f.children[0].textContent = i + 1; f.children[1].textContent = p.nombre;
+    CAMPOS.forEach((c, k) => { f.children[k + 2].textContent = p[c]; });
+    t.append(f);
+    const v = previo?.tabla.find(x => x.id === p.id);
+    if (v && (v.pts !== p.pts || v.pj !== p.pj)) { void f.offsetWidth; f.classList.add('cambio'); }
+  });
+  // Las filas se deslizan a su nuevo lugar.
+  if (!matchMedia('(prefers-reduced-motion:reduce)').matches) for (const f of t.children) {
+    const dy = antes[f.dataset.id] - f.getBoundingClientRect().top;
+    if (dy) f.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 900, easing: 'cubic-bezier(.3,0,.1,1)' });
+  }
+  previo = d;
+}
+async function traer() {
+  ultimo = Date.now();
+  try {
+    const r = await fetch(`${URL_DB}/rest/v1/rpc/fmp_tabla`, { method: 'POST', headers: { apikey: CLAVE, 'Content-Type': 'application/json' }, body: '{}' });
+    if (!r.ok) throw 0;
+    const d = await r.json(); $('#est').hidden = true;
+    if (JSON.stringify(d) !== JSON.stringify(previo)) pintar(d);
+  } catch { $('#est').hidden = false; }
+}
+function vivo() {
+  const s = ws = new WebSocket(`${URL_DB.replace('http', 'ws')}/realtime/v1/websocket?apikey=${CLAVE}&vsn=1.0.0`);
+  s.onopen = () => {
+    s.send(JSON.stringify({ topic: 'realtime:tabla', event: 'phx_join', ref: '1', payload: { config: { broadcast: { self: false }, presence: { key: '' }, postgres_changes: [{ event: 'UPDATE', schema: 'public', table: 'pulso' }] } } }));
+    clearInterval(latido); latido = setInterval(() => s.readyState === 1 && s.send(JSON.stringify({ topic: 'phoenix', event: 'heartbeat', payload: {}, ref: 'h' })), 25000);
+  };
+  s.onmessage = m => {
+    const d = JSON.parse(m.data);
+    if (d.event === 'postgres_changes') traer();
+    if (d.event === 'system' && d.payload?.status === 'ok') { enVivo = true; espera = 1000; traer(); }
+    if (d.event === 'phx_error' || d.event === 'phx_close') s.close();
+  };
+  s.onclose = () => { enVivo = false; clearInterval(latido); setTimeout(vivo, espera); espera = Math.min(espera * 2, 15000); };
+}
+setInterval(() => { if (Date.now() - ultimo > (enVivo ? 20000 : 4000)) traer(); }, 1000); // respaldo si se corta el aviso en vivo
+addEventListener('online', traer);
+document.addEventListener('visibilitychange', () => document.hidden || traer());
+if (document.documentElement.requestFullscreen) $('#pc').onclick = () => document.documentElement.requestFullscreen(); else $('#pc').hidden = true;
+let tPc; const mostrar = () => { $('#pc').classList.add('ver'); clearTimeout(tPc); tPc = setTimeout(() => $('#pc').classList.remove('ver'), 5000); };
+addEventListener('pointermove', mostrar); mostrar();
+traer(); vivo();
+</script>
+</body>
+</html>
